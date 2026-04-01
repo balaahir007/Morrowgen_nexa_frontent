@@ -70,7 +70,7 @@ const HackathonsPage = () => {
 
 
     return (
-        <div className={`min-h-screen ${bgPrimary} transition-colors duration-300`}>
+        <div className={`min-h-screen  transition-colors duration-300`}>
             {/* Header */}
             <div className={`bg-backGray border-b ${borderColor} sticky  -top-4 z-10 backdrop-blur-sm bg-opacity-90`}>
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
@@ -78,7 +78,7 @@ const HackathonsPage = () => {
                         <h1 className="text-2xl font-semibold text-gray-200">Hackathons</h1>
                         <button
                             onClick={() => navigate("post")}
-                            className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition-all duration-300 shadow-md"
+                            className="flex items-center gap-2 bg-primary hover:bg-secondary text-white text-sm font-medium px-4 py-2 rounded-lg transition-all duration-300 shadow-md"
                         >
                             <Plus className="w-4 h-4" />
                             Create Hackathon

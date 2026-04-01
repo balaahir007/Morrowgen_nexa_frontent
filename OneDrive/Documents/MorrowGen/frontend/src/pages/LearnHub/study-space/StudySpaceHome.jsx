@@ -18,6 +18,7 @@ const StudySpaceHome = () => {
   const [section, setSection] = useState('my-spaces');
   const { mode } = useThemeStore()
 
+
   const navigate = useNavigate();
   const bgPrimary = 'bg-slate-50 dark:bg-[#0A1215]';
   const textSecondary = 'text-slate-600 dark:text-gray-400';
@@ -136,7 +137,7 @@ const StudySpaceHome = () => {
                 ))}
               </div>
             ) :
-              studySpace.length === 0 ? (
+              studySpace?.length === 0 ? (
                 <motion.div
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}

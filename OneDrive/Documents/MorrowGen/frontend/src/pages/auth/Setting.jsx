@@ -48,6 +48,7 @@ const Setting = ({  onClose }) => {
   ];
 
 
+
   return (
     <div className="fixed inset-0 bg-white/50 bg-opacity-50 flex items-center justify-center p-4 z-50">
       <div className="bg-white rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden shadow-2xl">

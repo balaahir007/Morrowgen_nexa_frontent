@@ -56,8 +56,11 @@ const Navbar = () => {
       items: [
         { link: "/jobs", text: "Jobs" },
         { link: "/hackathons", text: "Hackathons" },
+        { link: "/study-space", text: "Study Space" },
       ],
     },
+   
+    
     {
       heading: "Learning & Development",
       items: [

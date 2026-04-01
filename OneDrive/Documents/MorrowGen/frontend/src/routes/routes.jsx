@@ -94,6 +94,7 @@ import JoinHackathon from "../pages/OpportuneSpace/JoinHackathon";
 import MyApplicationsPage from "../pages/OpportuneSpace/MyApplicationsPage";
 import SavedPage from "../pages/OpportuneSpace/SavedPage";
 import HackathonTeamManagement from "../pages/OpportuneSpace/HackathonTeamManagement";
+import ResetPasswordPage from "../pages/auth/ResetPasswordPage";
 const router = createBrowserRouter([
   {
     path: "/",
@@ -105,6 +106,7 @@ const router = createBrowserRouter([
       { path: "", element: <Home /> },
       { path: "login", element: <LoginForm /> },
       { path: "register", element: <RegisterForm /> },
+      { path: "reset-password", element: <ResetPasswordPage /> },
       { path: "profile", element: <Profile /> },
       { path: "hackathons/:id", element: <HackathonDetailPage /> },
       { path: "jobs/:jobId?", element: <JobsPage /> },
@@ -130,6 +132,23 @@ const router = createBrowserRouter([
               { path: "course", element: <AdminCoursesPage /> },
               { path: "course/:id", element: <CourseCreatePage /> },
               { path: "studyspace", element: <AdminStudySpaceManagement /> },
+              {
+                path: "jobs",
+                element: <RecruiterJobs />,
+              },
+              {
+                path: "jobs/post",
+                element: <JobPostPage />,
+              },
+              {
+                path: "jobs/edit/:id", element: <EditJobsPostPage />
+              },
+                 {
+                path: 'hackathon/post', element: <CreateHackathonPage />
+              },
+              {
+                path: 'hackathon', element: <HackathonsPage />
+              },
               { path: "studyspace/requests/:spaceId", element: <StudySpaceRequests /> },
               { path: "certification", element: <Certification /> },
             ],
@@ -215,7 +234,7 @@ const router = createBrowserRouter([
         ],
       },
       {
-        element: <ProtectedRoute allowedRoles={['user', 'admin']} />,
+        element: <ProtectedRoute allowedRoles={['user', 'admin', 'recruiter']} />,
         children: [
           { path: "applications", element: <MyApplicationsPage /> },
           { path: 'saved', element: <SavedPage /> },
@@ -233,7 +252,7 @@ const router = createBrowserRouter([
       // USER/STUDENT ROUTES (Protected)
       // ========================================
       {
-        element: <ProtectedRoute allowedRoles={["user", 'admin']} />,
+        element: <ProtectedRoute allowedRoles={["user", 'admin', 'recruiter']} />,
         children: [
           {
             path: "learnhub",

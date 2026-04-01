@@ -4,7 +4,7 @@ import useThemeStore from '../../zustand/themeStore';
 import { FaPlus } from "react-icons/fa6";
 import useJobStore from '../../zustand/recruiter/useJobStore';
 import { validateJobForm } from '../../utils/validation/validateJobForm';
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 const JobPostForm = ({ job = {}, isEditing = false }) => {
   const navigate = useNavigate()
   const onBack = () => {
@@ -26,7 +26,8 @@ const JobPostForm = ({ job = {}, isEditing = false }) => {
     positions: job.positions || 4,
     remote: job.remote || false,
     educationLevel: job.educationLevel || "Bachelor's Degree",
-    deadline: job.deadline || '2025-12-31'
+    deadline: job.deadline || '2025-12-31',
+    applyUrl: job.applyUrl || '' 
   });
   const refs = {
     title: useRef(null),
@@ -41,6 +42,8 @@ const JobPostForm = ({ job = {}, isEditing = false }) => {
     positions: useRef(null),
     educationLevel: useRef(null),
     deadline: useRef(null),
+        applyUrl: useRef(null), // New ref
+
   };
 
 
@@ -189,6 +192,31 @@ const JobPostForm = ({ job = {}, isEditing = false }) => {
                   />
                   {errors.location && <span className='text-red-500 text-sm' >{errors.location}</span>}
 
+                </div>
+                <div>
+                  <label className={`block mb-1.5 sm:mb-2 text-xs sm:text-sm font-medium flex items-center gap-1.5 sm:gap-2 ${
+                    mode === 'dark' ? 'text-gray-300' : 'text-gray-700'
+                  }`}>
+                    <Link className="w-3 h-3 sm:w-4 sm:h-4" />
+                    External Apply URL
+                  </label>
+                  <input
+                    ref={refs.applyUrl}
+                    type="url"
+                    name="applyUrl"
+                    value={formData.applyUrl}
+                    onChange={handleChange}
+                    placeholder="https://company.com/careers/apply"
+                    className={`w-full px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-base rounded-lg transition-all duration-300 outline-none ${
+                      mode === 'dark'
+                        ? 'bg-gray-700 border-2 border-gray-600 focus:border-blue-500 text-white placeholder-gray-500'
+                        : 'bg-gray-50 border-2 border-gray-200 focus:border-blue-500 text-gray-900 placeholder-gray-400'
+                    }`}
+                  />
+                  {errors.applyUrl && <span className='text-red-500 text-sm'>{errors.applyUrl}</span>}
+                  <p className={`text-xs mt-1 ${mode === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}>
+                    Optional: Redirect applicants to your company's career page
+                  </p>
                 </div>
               </div>
 

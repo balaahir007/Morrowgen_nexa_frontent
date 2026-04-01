@@ -180,7 +180,7 @@ const SelectedJob = ({ jobId, jobData = {}, onApplyClick, hasApplied }) => {
                                     : "bg-[#0097B2] text-white hover:bg-[#007d94] shadow-md hover:shadow-lg"
                                 }`}
                         >
-                            {hasApplied ? "Already Applied" : "Apply Now"}
+                            {hasApplied ? "Already Applied" : jobData?.applyUrl ? "Apply On Company Site"  : "Apply"}
                         </button>
 
 

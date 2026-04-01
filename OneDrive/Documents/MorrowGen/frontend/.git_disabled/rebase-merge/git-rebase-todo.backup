@@ -1,0 +1,40 @@
+pick 90c1fdd0676f0df3286fe530815e8070ad0a33dd fix(auth) add verification to register
+pick 4ef1f4828bbde1b9d0dc1d59da6ed8a4c774c4e8 feat : create role based system files and folder
+pick baec3e95908c9e139b55d5ad34a2abfdcf0f4035 feat : jobs and apply part
+pick 6f6819ad00d4f5d671c8d962dc3d8d7d2a54871a feat Recruiter panel completed
+pick 6f1e10d433a048e32ac1860a062f4c53db14aa4f feat: Teacher panel StudySpace
+pick da4b59284869e4401731a6ea2a611ada82fcd0a5 feat : Update dark and light theme
+pick 2f24f1d2c786484edb6379cb44ee5694dee7df96 fix : update some ui part
+pick 40bf3da2fc7c61da07df257fa15dc021ffc89088 fix  : mock interview feature
+pick 0de94614c5b53ece75298a8f761c698199f62188 update some Ui Part
+
+# Rebase 8084508..0de9461 onto 8084508 (9 commands)
+#
+# Commands:
+# p, pick <commit> = use commit
+# r, reword <commit> = use commit, but edit the commit message
+# e, edit <commit> = use commit, but stop for amending
+# s, squash <commit> = use commit, but meld into previous commit
+# f, fixup [-C | -c] <commit> = like "squash" but keep only the previous
+#                    commit's log message, unless -C is used, in which case
+#                    keep only this commit's message; -c is same as -C but
+#                    opens the editor
+# x, exec <command> = run command (the rest of the line) using shell
+# b, break = stop here (continue rebase later with 'git rebase --continue')
+# d, drop <commit> = remove commit
+# l, label <label> = label current HEAD with a name
+# t, reset <label> = reset HEAD to a label
+# m, merge [-C <commit> | -c <commit>] <label> [# <oneline>]
+#         create a merge commit using the original merge commit's
+#         message (or the oneline, if no original merge commit was
+#         specified); use -c <commit> to reword the commit message
+# u, update-ref <ref> = track a placeholder for the <ref> to be updated
+#                       to this position in the new commits. The <ref> is
+#                       updated at the end of the rebase
+#
+# These lines can be re-ordered; they are executed from top to bottom.
+#
+# If you remove a line here THAT COMMIT WILL BE LOST.
+#
+# However, if you remove everything, the rebase will be aborted.
+#

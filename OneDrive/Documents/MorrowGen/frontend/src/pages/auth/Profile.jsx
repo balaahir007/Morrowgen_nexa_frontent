@@ -2,23 +2,33 @@ import React, { useState } from 'react';
 import { User, Mail, Phone, MapPin, Calendar, Edit, Save, X, Camera, Target, Briefcase, GraduationCap, Heart, Moon, Sun, Settings } from 'lucide-react';
 import useThemeStore from '../../zustand/themeStore';
 import profile from '../../../public/images/learnTogether.webp'
+import useAuthStore from '../../zustand/auth/useAuthStore';
+const defaultProfile = {
+  username: 'User Name',
+  email: 'your@email.com',
+  phone: '+91 00000 00000',
+  profilePicture: '',
+  location: 'Your Location',
+  dateOfBirth: '0000-00-00',
+  bio: 'No bio added yet.',
+
+  university: 'Your University',
+  course: 'Your Course',
+  year: 'Your Year',
+
+  interests: ['Interest 1', 'Interest 2'],
+  goals: ['Your first goal', 'Your second goal']
+};
 
 const Profile = () => {
   const { mode } = useThemeStore()
   const [isEditing, setIsEditing] = useState(false);
+  const { authUser } = useAuthStore()
+
   const [profileData, setProfileData] = useState({
-    name: 'Priya Sharma',
-    email: 'priya.sharma@email.com',
-    phone: '+91 98765 43210',
-    profilePicture: profile || '',
-    location: 'Mumbai, Maharashtra',
-    dateOfBirth: '1998-05-15',
-    bio: 'Computer Science student passionate about web development and AI. Always eager to learn new technologies and solve challenging problems.',
-    university: 'Indian Institute of Technology',
-    course: 'Computer Science Engineering',
-    year: '3rd Year',
-    interests: ['Web Development', 'Artificial Intelligence', 'Data Science', 'Mobile Apps'],
-    goals: ['Land internship at tech company', 'Complete React certification', 'Build portfolio projects']
+    ...defaultProfile,
+    ...authUser,             // overwrite defaults with real data
+    profilePicture: profile || defaultProfile.profilePicture
   });
 
   const [editData, setEditData] = useState({ ...profileData });
@@ -39,6 +49,7 @@ const Profile = () => {
   const toggleTheme = () => {
     setMode(mode === 'dark' ? 'light' : 'dark');
   };
+
 
   const handleEdit = () => {
     setIsEditing(true);
@@ -163,13 +174,13 @@ const Profile = () => {
                   {isEditing ? (
                     <input
                       type="text"
-                      value={editData.name}
+                      value={editData.username}
                       onChange={(e) => handleInputChange('name', e.target.value)}
                       className={`text-3xl font-bold ${inputBg} ${textPrimary} border rounded-xl px-4 py-3 w-full focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all`}
                       placeholder="Full Name"
                     />
                   ) : (
-                    <h2 className={`text-3xl font-bold ${textPrimary}`}>{profileData.name}</h2>
+                    <h2 className={`text-3xl font-bold ${textPrimary}`}>{profileData.username}</h2>
                   )}
 
                   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mt-3 gap-2 sm:gap-4">

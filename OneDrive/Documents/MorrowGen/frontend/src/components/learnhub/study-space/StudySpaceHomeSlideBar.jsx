@@ -6,39 +6,40 @@ import useThemeStore from '../../../zustand/themeStore';
 const StudySpaceHomeSlideBar = ({ setSection, section }) => {
   const [isOpen, setIsOpen] = useState(false);
 
-  const {mode,toggleTheme} = useThemeStore()
- 
+  const { mode, toggleTheme } = useThemeStore()
+
 
   // Apply theme to document
-  useEffect(() => {
-    if (mode) {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
-    }
-  }, [mode]);
+  // useEffect(() => {
+  //   if (mode) {
+  //     document.documentElement.classList.add('dark');
+  //     localStorage.setItem('theme', 'dark');
+  //   } else {
+  //     document.documentElement.classList.remove('dark');
+  //     localStorage.setItem('theme', 'light');
+  //   }
+  // }, [mode]);
 
   const closeSidebar = () => setIsOpen(false);
 
   // Theme colors
-  const bgClass = mode ? 'bg-[#0A1215]' : 'bg-white';
-  const textClass = mode ? 'text-gray-100' : 'text-gray-800';
-  const borderClass = mode ? 'border-[#294B4E]' : 'border-gray-200';
-  const hoverBgClass = mode ? 'hover:bg-gradient-to-r hover:from-[#0097B2]/10 hover:to-[#00B2A9]/10' : 'hover:bg-gradient-to-r hover:from-[#0097B2]/10 hover:to-[#00B2A9]/10';
-  const shadowClass = mode ? 'shadow-2xl' : 'shadow-lg';
-  const dividerClass = mode ? 'border-[#1B2E31]' : 'border-gray-100';
+  const bgClass = mode == 'dark' ? 'bg-[#0A1215]' : 'bg-white';
+  const textClass = mode == 'dark' ? 'text-gray-100' : 'text-gray-800';
+  const borderClass = mode == 'dark' ? 'border-[#294B4E]' : 'border-gray-200';
+  const hoverBgClass = mode == 'dark' ? 'hover:bg-gradient-to-r hover:from-[#0097B2]/10 hover:to-[#00B2A9]/10' : 'hover:bg-gradient-to-r hover:from-[#0097B2]/10 hover:to-[#00B2A9]/10';
+  const shadowClass = mode == 'dark' ? 'shadow-2xl' : 'shadow-lg';
+  const dividerClass = mode == 'dark' ? 'border-[#1B2E31]' : 'border-gray-100';
 
-  const activeBgClass = mode 
-    ? 'bg-gradient-to-r from-[#0097B2]/20 to-[#00B2A9]/20 text-[#0097B2] border-[#0097B2]/30' 
+  const textColor = mode == 'dark' ? 'text-white' : 'text-primary'
+  const activeBgClass = mode == 'dark'
+    ? 'bg-gradient-to-r from-[#0097B2]/20 to-[#00B2A9]/20 text-[#0097B2] border-[#0097B2]/30'
     : 'bg-gradient-to-r from-[#0097B2]/20 to-[#00B2A9]/20 text-[#0097B2] border-[#0097B2]/30';
 
-  const inactiveBgClass = mode 
-    ? 'text-gray-300 border-transparent' 
-    : 'text-gray-700 border-transparent';
+  // const inactiveBgClass = mode 
+  //   ? 'tex' 
+  //   : 'text-gray-700 border-transparent';
 
-  const tipBgClass = mode
+  const tipBgClass = mode == 'dark'
     ? 'bg-gradient-to-br from-[#00B2A9]/10 to-[#0097B2]/10 border-[#294B4E]'
     : 'bg-gradient-to-br from-[#00B2A9]/10 to-[#0097B2]/10 border-gray-200';
 
@@ -76,7 +77,7 @@ const StudySpaceHomeSlideBar = ({ setSection, section }) => {
               <h2 className="text-lg sm:text-xl font-bold bg-gradient-to-r from-[#0097B2] to-[#00B2A9] bg-clip-text text-transparent truncate">
                 StudySpace
               </h2>
-              <p className={`${mode ? 'text-gray-500' : 'text-gray-500'} text-xs truncate`}>
+              <p className={`${mode == 'dark' ? 'text-gray-500' : 'text-gray-500'} text-xs truncate`}>
                 Learn Together
               </p>
             </div>
@@ -99,11 +100,10 @@ const StudySpaceHomeSlideBar = ({ setSection, section }) => {
                 setSection('my-spaces');
                 closeSidebar();
               }}
-              className={`w-full flex items-center gap-3 px-3 sm:px-4 py-3 rounded-xl border transition-all cursor-pointer text-left
-                ${
-                  section === 'my-spaces'
-                    ? activeBgClass
-                    : `${inactiveBgClass} ${hoverBgClass}`
+              className={`w-full flex items-center gap-3 px-3 sm:px-4 py-3 rounded-xl  transition-all cursor-pointer text-left
+                ${section === 'my-spaces'
+                  ? activeBgClass
+                  : ` ${textColor}${hoverBgClass}`
                 }`}
             >
               <MdOutlineSpaceDashboard className="text-lg flex-shrink-0" />
@@ -117,11 +117,10 @@ const StudySpaceHomeSlideBar = ({ setSection, section }) => {
                 setSection('explore-spaces');
                 closeSidebar();
               }}
-              className={`w-full flex items-center gap-3 px-3 sm:px-4 py-3 rounded-xl border transition-all cursor-pointer text-left
-                ${
-                  section === 'explore-spaces'
-                    ? activeBgClass
-                    : `${inactiveBgClass} ${hoverBgClass}`
+              className={`w-full flex items-center gap-3 px-3 sm:px-4 py-3 rounded-xl  transition-all cursor-pointer text-left
+                ${section === 'explore-spaces'
+                  ? activeBgClass
+                  : `${textColor} ${hoverBgClass}`
                 }`}
             >
               <MdExplore className="text-lg text-[#0097B2] flex-shrink-0" />
@@ -131,14 +130,14 @@ const StudySpaceHomeSlideBar = ({ setSection, section }) => {
           </nav>
 
           {/* Divider */}
-          <div className={`h-px bg-gradient-to-r from-transparent via-${mode ? '[#294B4E]' : 'gray-200'} to-transparent`} />
+          <div className={`h-px bg-gradient-to-r from-transparent via-${mode == 'dark' ? '[#294B4E]' : 'gray-200'} to-transparent`} />
 
           {/* Pro Tip */}
           <div className={`p-3 sm:p-4 ${tipBgClass} rounded-xl border`}>
             <h3 className="text-[#00B2A9] font-semibold mb-2 text-sm sm:text-base">
               💡 Pro Tip
             </h3>
-            <p className={`${mode ? 'text-gray-400' : 'text-gray-600'} text-xs sm:text-sm leading-relaxed`}>
+            <p className={`${mode == 'dark' ? 'text-gray-400' : 'text-gray-600'} text-xs sm:text-sm leading-relaxed`}>
               Join active study sessions to boost your learning!
             </p>
           </div>
@@ -146,11 +145,11 @@ const StudySpaceHomeSlideBar = ({ setSection, section }) => {
           {/* Theme Toggle */}
           <button
             onClick={toggleTheme}
-            className={`w-full flex items-center gap-3 px-3 sm:px-4 py-3 rounded-xl border transition-all cursor-pointer text-left ${mode ? 'bg-[#1B2E31]/50 border-[#294B4E] hover:bg-[#1B2E31]/80' : 'bg-gray-50 border-gray-200 hover:bg-gray-100'}`}
+            className={`w-full flex items-center gap-3 px-3 sm:px-4 py-3 rounded-xl border transition-all cursor-pointer text-left ${mode == 'dark' ? 'bg-[#1B2E31]/50 border-[#294B4E] hover:bg-[#1B2E31]/80' : 'bg-white border-gray-200 hover:bg-gray-100'}`}
           >
-            {mode ? (
+            {mode == 'dark' ? (
               <>
-                <MdLightMode className="text-lg text-yellow-400 flex-shrink-0" />
+                <MdLightMode className="text-lg  text-yellow-400 flex-shrink-0" />
                 <span className="hidden sm:inline truncate text-sm">Light Mode</span>
                 <span className="sm:hidden truncate text-sm">Light</span>
               </>

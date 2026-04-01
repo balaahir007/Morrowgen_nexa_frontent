@@ -12,7 +12,7 @@ export const showError = (msg, mode, duration = 3000) => {
       width: "260px",
     },
     icon: "⚠️",
-    delay: duration,
+    autoClose: duration,
   });
 };
 
@@ -28,6 +28,6 @@ export const showSuccess = (msg, mode, duration = 3000) => {
       width: "260px",
     },
     icon: "✔️",
-    delay: duration,
+    autoClose: duration,
   });
 };

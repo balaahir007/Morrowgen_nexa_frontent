@@ -5,12 +5,12 @@ import axiosInstance from "../../utils/axiosInstance";
 const parseError = (error) => {
   if (error?.response?.data) {
     const errorData = error.response.data;
-    
+
     // Handle AppError format
     if (errorData.errorCode) {
       return errorData.message || errorData.error || "An error occurred.";
     }
-    
+
     // Handle old format
     return errorData.error || errorData.message || "An error occurred.";
   } else if (error?.request) {
@@ -26,6 +26,7 @@ const useAuthStore = create(
       authUser: null,
       loginStatus: { isLoading: false, failureReason: "", success: false },
       registerState: { isLoading: false, failureReason: "", success: false },
+      deleteState: { isLoading: false, failureReason: "", success: false },
       logoutState: { isLoading: false, failureReason: "", success: false },
       isCheckingAuth: false,
       premiumStatus: { isLoading: false, failureReason: "", success: false },
@@ -64,10 +65,14 @@ const useAuthStore = create(
           const res = await axiosInstance.post("/auth/register", data);
           set({
             authUser: res.data,
-            registerState: { isLoading: false, success: true, failureReason: "" },
+            registerState: {
+              isLoading: false,
+              success: true,
+              failureReason: "",
+            },
           });
 
-          return res.data
+          return res.data;
         } catch (error) {
           set({
             registerState: {
@@ -112,14 +117,43 @@ const useAuthStore = create(
           if (res?.data) {
             set({
               authUser: null,
-              loginStatus: { isLoading: false, failureReason: "", success: false },
-              registerState: { isLoading: false, failureReason: "", success: false },
-              logoutState: { isLoading: false, success: true, failureReason: "" },
+              loginStatus: {
+                isLoading: false,
+                failureReason: "",
+                success: false,
+              },
+              registerState: {
+                isLoading: false,
+                failureReason: "",
+                success: false,
+              },
+              logoutState: {
+                isLoading: false,
+                success: true,
+                failureReason: "",
+              },
             });
           }
         } catch (error) {
           set({
             logoutState: {
+              isLoading: false,
+              failureReason: parseError(error),
+              success: false,
+            },
+          });
+        }
+      },
+      deleteAccount: async () => {
+        try {
+          await get().logout();
+
+          set({
+            deleteState: { isLoading: false, success: true, failureReason: "" },
+          });
+        } catch (error) {
+          set({
+            deleteState: {
               isLoading: false,
               failureReason: parseError(error),
               success: false,
@@ -141,7 +175,11 @@ const useAuthStore = create(
               ...get().authUser,
               subscription: planId,
             },
-            premiumStatus: { isLoading: false, failureReason: "", success: true },
+            premiumStatus: {
+              isLoading: false,
+              failureReason: "",
+              success: true,
+            },
           });
         } catch (error) {
           set({
@@ -169,7 +207,11 @@ const useAuthStore = create(
               subscription,
               isPremium: subscription.plan !== "basic",
             },
-            premiumStatus: { isLoading: false, failureReason: "", success: true },
+            premiumStatus: {
+              isLoading: false,
+              failureReason: "",
+              success: true,
+            },
           });
           return response.data;
         } catch (error) {

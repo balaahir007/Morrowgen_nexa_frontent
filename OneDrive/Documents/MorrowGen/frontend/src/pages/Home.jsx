@@ -8,12 +8,18 @@ import { useNavigate } from "react-router-dom";
 const Home = () => {
 
   const { authUser } = useAuthStore()
-  // const navigate = useNavigate()
-  // useEffect(() => {
-  //   if (authUser) {
-  //     navigate('/learnhub')
-  //   }
-  // }, [authUser])
+  const navigate = useNavigate()
+  const roleRedirects = {
+    user: "/learnhub",
+    teacher: "/teacher/dashboard",
+    recruiter: "/recruiter/dashboard",
+    // admin: "/admin-panel/dashboard",
+  };
+  useEffect(() => {
+    if (authUser?.role) {
+      navigate(roleRedirects[authUser.role] || "/")
+    }
+  }, [authUser])
 
   return (
     <div className="w-full h-full bg-backGray">

@@ -89,6 +89,12 @@ const JobsPage = () => {
   };
 
   const handleApplyNavigate = (jobId) => {
+
+    const job = publicJobs.find(j => j.id === jobId);
+    if(job?.applyUrl){
+      window.open(job.applyUrl, '_blank');
+      return;
+    }
     if(!authUser){
       navigate(`/login`);
     }else{

@@ -21,10 +21,11 @@ const App = () => {
   const isLoginOrRegisterPage = location.pathname.includes('login') || location.pathname.startsWith('/register');
   const isTeacherDashboardPage = location.pathname.includes('teacher')
   const isRecruiterDashboardPage = location.pathname.includes('recruiter')
-const  navigate = useNavigate()
-  const showNavbar = !isAdminPage && !isStudySpace && !isCreateStudySpace && !isLoginOrRegisterPage && !isTeacherDashboardPage && !isRecruiterDashboardPage;
+  const isResetPasswordPage = location.pathname.includes('reset-password')
+  const navigate = useNavigate()
+  const showNavbar = !isResetPasswordPage && !isAdminPage && !isStudySpace && !isCreateStudySpace && !isLoginOrRegisterPage && !isTeacherDashboardPage && !isRecruiterDashboardPage;
 
-    const { mode } = useThemeStore();
+  const { mode } = useThemeStore();
 
   useEffect(() => {
     if (mode === "dark") {
@@ -37,12 +38,12 @@ const  navigate = useNavigate()
 
   useEffect(() => {
     const initAuth = async () => {
-    if (!authUser) {
-    await checkAuth();
-    }
-  };
-  initAuth();
-}, [checkAuth,authUser]);
+      if (!authUser) {
+        await checkAuth();
+      }
+    };
+    initAuth();
+  }, [checkAuth, authUser]);
 
   useEffect(() => {
     if (isCreateStudySpace) {

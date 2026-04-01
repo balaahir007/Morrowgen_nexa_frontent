@@ -1,0 +1,18 @@
+services:
+  - type: web
+<<<<<<< HEAD
+    name: MorrowNexa
+=======
+    name: morrowgen
+>>>>>>> bd4e3f6157055a4ea7b8a8439fb0ec951d883952
+    env: static
+    buildCommand: npm run build
+    staticPublishPath: dist
+    routes:
+      - type: redirect
+        source: /
+        destination: /index.html
+        status: 200
+      - type: rewrite
+        source: /*
+        destination: /index.html

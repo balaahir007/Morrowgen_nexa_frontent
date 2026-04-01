@@ -3,6 +3,9 @@ import { Moon, Sun, User, Lock, Bell, LogOut, Settings, Trash2, X } from "lucide
 import useThemeStore from "../../zustand/themeStore";
 import useAuthStore from "../../zustand/auth/useAuthStore";
 import axiosInstance from "../../utils/axiosInstance";
+import { useLocation } from "react-router-dom";
+import { extractErrorMessage } from "../../utils/errorHandler";
+import { showError } from "../../utils/toast";
 
 const SettingsPage = () => {
   const { mode } = useThemeStore()
@@ -14,12 +17,11 @@ const SettingsPage = () => {
 
   // Theme colors
   const bgPrimary = mode === 'dark' ? 'bg-[#0F1419]' : 'bg-white';
-  const bgSecondary = mode === 'dark' ? 'bg-[#1B2E31]' : 'bg-gray-50';
+  const bgSecondary = mode === 'dark' ? 'bg-[#1B2E31]' : 'bg-white';
   const textPrimary = mode === 'dark' ? 'text-gray-100' : 'text-gray-900';
   const textSecondary = mode === 'dark' ? 'text-gray-400' : 'text-gray-600';
   const borderColor = mode === 'dark' ? 'border-gray-700' : 'border-gray-200';
 
-  const toggleMode = () => setMode(mode === 'dark' ? 'light' : 'dark');
   const deleteModalRef = useRef(null);
   const passwordModalRef = useRef(null);
 
@@ -31,7 +33,7 @@ const SettingsPage = () => {
     }
   }, [showPasswordModal]);
 
-  const { authUser, logout } = useAuthStore()
+  const { authUser, logout, deleteAccount, deleteState } = useAuthStore()
   // Scroll modal into center when it opens
   useEffect(() => {
     if (showDeleteModal && deleteModalRef.current) {
@@ -45,32 +47,148 @@ const SettingsPage = () => {
   const handleLogout = async () => {
     try {
       setLogoutLoading(true)
-      logout()
+      await logout()
     } catch (error) {
-
     } finally {
       setLogoutLoading(false)
     }
   }
+  const [loading, setLoading] = useState({
+    passwordReset: false,
+    changePassword: false
+  })
 
 
-  const resetPasswrod = async()=>{
-    try {
-      const res = await axiosInstance.post('/user/password/reset-password')
-      console.log("navigate : ",res);
-    } catch (error) {
-      
+  const location = useLocation()
+
+  const handleDeleteAccount = async () => {
+    await deleteAccount()
+    if (deleteState?.failureReason) {
+      showError(deleteState?.failureReason || "something went wrong")
     }
   }
+
+  const resetPasswrod = async () => {
+
+    setLoading((prev) => ({
+      ...prev,
+      passwordReset: true
+    }))
+
+    const payload = {
+      identifier: authUser?.email || 'user@gmail.com',
+      channel: 'email',
+      type: 'password_reset',
+      redirect: location?.pathname || '/'
+    }
+    try {
+      const res = await axiosInstance.post('/auth/password/reset-password', payload)
+      setPasswordError({ resetPassError: "", changePassError: "" });
+      closePasswordModal()
+    } catch (error) {
+
+    } finally {
+      setLoading((prev) => ({
+        ...prev,
+        passwordReset: false
+      }))
+    }
+  }
+
+  const [password, setPassword] = useState({
+    oldPassword: null,
+    newPassword: null,
+    newConPassword: null,
+  })
+
+  const handlePasssword = (e) => {
+    const { name, value } = e.target;
+    setPassword((prev) => ({
+      ...prev,
+      [name]: value
+    }))
+  }
+
+  const [passwordError, setPasswordError] = useState({
+    resetPassError: '',
+    changePassError: ''
+  })
+  const closePasswordModal = () => setShowPasswordModal(false);
+
+  const changePassword = async () => {
+
+    setLoading((prev) => ({
+      ...prev,
+      changePassword: true
+    }))
+
+    let error;
+
+    // Check old password
+    if (!password.oldPassword || password.oldPassword.length < 6) {
+      error = 'Old password must be at least 6 characters';
+    }
+
+    // Check new password
+    else if (!password.newPassword || password.newPassword.length < 6) {
+      error = 'New password must be at least 6 characters';
+    }
+
+    // Check confirm password
+    else if (password.newPassword !== password.newConPassword) {
+      error = 'Confirm password does not match';
+    }
+
+    if (error) {
+      setPasswordError((prev) => ({
+        ...prev,
+        changePassError: error || "Something went wrong"
+      }));
+      return;
+    }
+
+    const payload = {
+      oldPassword: password.oldPassword,
+      newPassword: password.newPassword
+    }
+    try {
+      await axiosInstance.post('/auth/password/change-password', payload)
+      setPasswordError({ resetPassError: "", changePassError: "" });
+      closePasswordModal()
+    } catch (error) {
+      let msg;
+      msg = extractErrorMessage(error)
+      console.log("errr", msg)
+      setPasswordError((prev) => ({
+        ...prev,
+        changePassError: msg
+      }))
+    } finally {
+      setLoading((prev) => ({
+        ...prev,
+        changePassword: false
+      }))
+    }
+  }
+
+  const handlePassword = async (type) => {
+    if (type === 'change') {
+      changePassword()
+    } else {
+      resetPasswrod()
+    }
+  }
+
   return (
     <>
 
       {showDeleteModal && (
         <div className="fixed inset-0 bg-black/40 bg-opacity-50 z-50 flex items-center justify-center overflow-y-auto">
           <div ref={deleteModalRef} // attach the ref
-            className={`rounded-2xl p-6 w-full max-w-md border border-red-300 ${mode === 'dark' ? 'bg-red-950' : 'bg-red-50'}`}>
+            className={`rounded-2xl p-6 w-full max-w-md border-1 border-red-100 ${mode === 'dark' ? 'bg-backGray' : 'bg-red-50'}`}>
             <div className="flex justify-between items-center mb-4">
               <h3 className="text-lg font-semibold text-red-600">Delete Account</h3>
+
               <button onClick={() => { setShowDeleteModal(false); setDeleteConfirmation(''); }} className="text-red-600 hover:text-red-800">
                 <X className="w-5 h-5" />
               </button>
@@ -95,14 +213,17 @@ const SettingsPage = () => {
             <div className="flex gap-3">
               <button
                 onClick={() => { setShowDeleteModal(false); setDeleteConfirmation(''); }}
-                className={`flex-1 px-4 py-2 rounded-lg border ${borderColor} ${textPrimary} hover:${bgSecondary} transition`}
+                className={`flex-1/4 px-4 py-2 rounded-lg border ${borderColor} ${textPrimary} hover:${bgSecondary} transition`}
               >
                 Cancel
               </button>
               <button
+              onClick={handleDeleteAccount}
                 disabled={deleteConfirmation !== 'DELETE'}
-                className={`flex-1 px-4 py-2 rounded-lg text-white transition ${deleteConfirmation === 'DELETE' ? 'bg-red-600 hover:bg-red-700 cursor-pointer' : 'bg-gray-400 cursor-not-allowed'}`}
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg  text-white transition ${deleteConfirmation === 'DELETE' ? 'bg-red-600 hover:bg-red-700 cursor-pointer' : 'bg-gray-400 cursor-not-allowed'}`}
               >
+                {deleteState?.isLoading && (<span className="h-5 w-5 border-red-600 border border-t-transparent animate-spin rounded-full"></span>
+                )}
                 Delete Account
               </button>
             </div>
@@ -126,15 +247,15 @@ const SettingsPage = () => {
                 <>
                   <div>
                     <label className={`block text-sm ${textSecondary} mb-1`}>Current Password</label>
-                    <input type="password" placeholder="Enter current password" className={`w-full p-2 rounded-lg border ${borderColor} ${bgPrimary} ${textPrimary}`} />
+                    <input onChange={handlePasssword} type="password" name="oldPassword" value={password.oldPassword} placeholder="Enter current password" className={`w-full p-2 rounded-lg border ${borderColor} ${bgPrimary} ${textPrimary}`} />
                   </div>
                   <div>
                     <label className={`block text-sm ${textSecondary} mb-1`}>New Password</label>
-                    <input type="password" placeholder="Enter new password" className={`w-full p-2 rounded-lg border ${borderColor} ${bgPrimary} ${textPrimary}`} />
+                    <input onChange={handlePasssword} type="password" name="newPassword" value={password.newPassword} placeholder="Enter new password" className={`w-full p-2 rounded-lg border ${borderColor} ${bgPrimary} ${textPrimary}`} />
                   </div>
                   <div>
                     <label className={`block text-sm ${textSecondary} mb-1`}>Confirm Password</label>
-                    <input type="password" placeholder="Confirm new password" className={`w-full p-2 rounded-lg border ${borderColor} ${bgPrimary} ${textPrimary}`} />
+                    <input onChange={handlePasssword} type="password" name="newConPassword" value={password.newConPassword} placeholder="Confirm new password" className={`w-full p-2 rounded-lg border ${borderColor} ${bgPrimary} ${textPrimary}`} />
                   </div>
                 </>
               )}
@@ -145,18 +266,31 @@ const SettingsPage = () => {
                     <label className={`block text-sm ${textSecondary} mb-1`}>Email Address</label>
                     <input type="email" placeholder="Enter your email" defaultValue={authUser?.email || "user@example.com"} className={`w-full p-2 rounded-lg border ${borderColor} ${bgPrimary} ${textPrimary}`} />
                   </div>
-                  <p className={`text-sm ${textSecondary}`}>We'll send you a link to reset your password.</p>
+                  {passwordError.resetPassError ? (
+                    <p className="text-red-500 text-sm mt-2">{passwordError.resetPassError}</p>
+                  ) : (<p className={`text-sm ${textSecondary}`}>We'll send you a link to reset your password.</p>)}
                 </>
               )}
             </div>
+            {passwordError.changePassError && (
+              <p className="text-red-500 text-sm mt-2">{passwordError.changePassError}</p>
+            )}
+
 
             <div className="flex gap-3 mt-6">
               <button onClick={() => setShowPasswordModal(false)} className={`flex-1 px-4 py-2 rounded-lg border ${borderColor} ${textPrimary} hover:${bgSecondary} transition`}>
                 Cancel
               </button>
-              <button className="flex-1 px-4 py-2 bg-[#0097B2] text-white rounded-lg hover:bg-[#007D93] transition">
+              <button onClick={() => handlePassword(passwordMode)} className="flex px-4 gap-2 items-center py-2 bg-[#0097B2] text-white rounded-lg hover:bg-[#007D93] transition">
+                {
+                  (loading.changePassword || loading.passwordReset) && (
+                    <span className="h-5 w-5 border-white border border-t-transparent animate-spin rounded-full"></span>
+                  )
+
+                }
                 {passwordMode === 'change' ? 'Update Password' : 'Send Reset Link'}
               </button>
+
             </div>
           </div>
         </div>
@@ -252,8 +386,8 @@ const SettingsPage = () => {
           {/* Logout */}
           <div className={`rounded-2xl p-6 mb-6 border ${borderColor} ${bgSecondary} flex items-center justify-between`}>
             <span className={`${textSecondary}`}>Logout from your account</span>
-            <button onClick={handleLogout} className="px-4 py-2 bg-backGray text-white rounded-lg  transition flex items-center gap-2">
-              <LogOut  className="w-4 h-4" />
+            <button onClick={handleLogout} className={`px-4 py-2 bg-backGray ${textPrimary} rounded-lg  transition flex items-center gap-2`}>
+              <LogOut className="w-4 h-4" />
               Logout
               {/* Spinner */}
               {logoutLoading && (
@@ -284,7 +418,7 @@ const SettingsPage = () => {
           </div>
 
           {/* Delete Account Section */}
-          <div className={`rounded-2xl p-6 border border-red-300 ${mode === 'dark' ? 'bg-red-950' : 'bg-red-50'}`}>
+          <div className={`rounded-2xl p-6 border border-red-300 ${mode === 'dark' ? 'bg-backGray' : 'bg-red-50'}`}>
             <div className="flex items-center gap-3 mb-4">
               <Trash2 className={`w-5 h-5 text-red-500`} />
               <h2 className={`text-lg font-semibold text-red-600`}>Delete Account</h2>

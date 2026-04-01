@@ -2,7 +2,7 @@ import axiosInstance from "../../utils/axiosInstance";
 import { create } from "zustand";
 
 const useStudySpacesStore = create((set) => ({
-  studySpace: null,
+  studySpace: [],
   studySpaceAdmin: null,
   allStudySpaces: [],
   publicStudySpaces: [],
@@ -53,7 +53,7 @@ const useStudySpacesStore = create((set) => ({
     try {
       const res = await axiosInstance.get("/study-space/fetch");
       set((state) => ({
-        studySpace: res.data.data,
+        studySpace: res.data.data || [],
         status: {
           ...state.status,
           checkStudySpace: { isLoading: false, error: null },

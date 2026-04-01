@@ -33,6 +33,8 @@ const CreateHackathonPage = () => {
     registrationDeadline: "2025-11-30",
     maxRegistration: "500",
 
+    applyUrl: "https://www.innovatexhackathon.com/apply", 
+
     // Optional fields
     longDescription: "Join the InnovateX Hackathon 2025 — a 5-day virtual event bringing together the brightest minds in technology. Compete in exciting challenges, network with mentors, and win prizes worth over $10,000!",
     venue: "Zoom / Discord Channels",
@@ -154,7 +156,7 @@ const CreateHackathonPage = () => {
   ];
 
   return (
-    <div className={`min-h-screen ${bgPrimary} py-4 px-4 sm:px-6 lg:px-8`}>
+    <div className={`min-h-screen  py-4 px-4 sm:px-6 lg:px-8`}>
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="mb-6 sm:mb-8">

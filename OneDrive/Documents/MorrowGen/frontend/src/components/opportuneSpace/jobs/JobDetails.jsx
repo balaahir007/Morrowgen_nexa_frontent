@@ -12,13 +12,17 @@ const JobDetails = () => {
     const { getJobById } = useJobStore();
     const { authUser } = useAuthStore()
 
-const handleApplyJob = () => {
-    if (!authUser) {
-        navigate(`/login`);
-    } else {
-        navigate(`/apply/${jobId}`);
-    }
-};
+    const handleApplyJob = () => {
+        if (jobData?.applyUrl) {
+            window.open(jobData.applyUrl, '_blank');
+            return;
+        }
+        if (!authUser) {
+            navigate(`/login`);
+        } else {
+            navigate(`/apply/${jobId}`);
+        }
+    };
 
 
     const [jobData, setJobData] = useState(null);
@@ -128,8 +132,8 @@ const handleApplyJob = () => {
                             <button
                                 onClick={() => setIsSaved(!isSaved)}
                                 className={`flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg font-medium transition-all border ${isSaved
-                                        ? 'bg-[#0097B2]/20 border-[#0097B2] text-[#0097B2]'
-                                        : `${borderColor} ${textPrimary} ${hoverBg}`
+                                    ? 'bg-[#0097B2]/20 border-[#0097B2] text-[#0097B2]'
+                                    : `${borderColor} ${textPrimary} ${hoverBg}`
                                     }`}
                             >
                                 <Heart className={`w-4 h-4 ${isSaved ? 'fill-current' : ''}`} />
